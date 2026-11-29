@@ -134,3 +134,6 @@ dmypy.json
 
 # PyCharm project files
 .idea
+
+# Fonts downloaded by tools/build_template.py
+tools/.fonts/
