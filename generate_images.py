@@ -153,10 +153,10 @@ def lang_legend(langs: list, width: float, row_h: float) -> str:
     for i, (name, pct, color) in enumerate(langs):
         cy = row_h * i + row_h / 2
         label = name if len(name) <= 18 else name[:17] + "…"
-        rows.append(f'<circle cx="6" cy="{cy:.1f}" r="5.5" fill="{color}"/>'
-                    f'<text x="22" y="{cy + 6.3:.1f}" class="lang">'
+        rows.append(f'<circle cx="5" cy="{cy:.1f}" r="4.5" fill="{color}"/>'
+                    f'<text x="18" y="{cy + 5.3:.1f}" class="lang">'
                     f'{html.escape(label)}</text>'
-                    f'<text x="{width:g}" y="{cy + 5.6:.1f}" class="mono pct" '
+                    f'<text x="{width:g}" y="{cy + 4.6:.1f}" class="mono pct" '
                     f'text-anchor="end">{pct:.1f}%</text>')
     return "".join(rows)
 

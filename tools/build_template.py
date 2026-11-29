@@ -44,20 +44,14 @@ ABOUT = [
       "and the pipeline that ships both. Most of my work is in ", False),
      ("C# / .NET", True), (" and ", False), ("Kotlin", True),
      (", with Azure, MongoDB and message brokers never far away.", False)],
-    [("On the side I build ", False), ("Syncer", True),
-     (" (Playnite save sync through Google Drive) and ", False),
-     ("MyVNDB", True),
-     (" (an Android client for the Visual Novel Database).", False)],
 ]
 
 TOOLBOX = [
-    ("Backend & web", ["C#", ".NET / ASP.NET Core", "MassTransit", "RabbitMQ",
-                       "Azure Service Bus", "MongoDB", "Redis", "Serilog",
-                       "Angular"]),
-    ("Mobile", ["Kotlin", "Jetpack Compose", "Material 3", "Coroutines & Flow",
-                "Ktor", "Koin", "Firebase", "Java"]),
-    ("Cloud & delivery", ["Azure", "Azure Pipelines", "Docker",
-                          "GitHub Actions", "AppGallery Connect"]),
+    "C#", ".NET / ASP.NET Core", "MassTransit", "RabbitMQ", "Azure Service Bus",
+    "MongoDB", "Redis", "Serilog", "Angular",
+    "Kotlin", "Jetpack Compose", "Material 3", "Coroutines & Flow", "Ktor",
+    "Koin", "Firebase", "Java",
+    "Azure", "Azure Pipelines", "Docker", "GitHub Actions", "AppGallery Connect",
 ]
 
 STATS = [  # (label, placeholder)
@@ -84,7 +78,7 @@ BORDER = "rgba(255,255,255,0.08)"
 BORDER_2 = "rgba(255,255,255,0.15)"
 
 W = 800          # card width (viewBox units)
-PAD = 44         # side padding
+PAD = 40         # side padding
 INNER = W - 2 * PAD
 
 ################################################################################
@@ -222,14 +216,14 @@ def wrap(runs, size, max_w, weight=400, strong_weight=500, tracking=-0.005):
 
 def kicker(x, y, num, label, delay):
     """Section label like the site's `.kicker`: orange number, mono, rule."""
-    lw = MONO.width(label.upper(), 16, 400, 0.14)
-    nw = MONO.width(num, 16, 400, 0.14)
-    lx = x + nw + 12
+    lw = MONO.width(label.upper(), 13, 400, 0.14)
+    nw = MONO.width(num, 13, 400, 0.14)
+    lx = x + nw + 10
     return (f'<g class="in" style="animation-delay:{delay}s">'
             f'<text x="{x}" y="{y}" class="mono kick" fill="{ORANGE}">{num}</text>'
             f'<text x="{f(lx)}" y="{y}" class="mono kick" fill="{MUTED}">'
             f'{esc(label.upper())}</text>'
-            f'<rect x="{f(lx + lw + 10)}" y="{y - 5.5}" width="40" height="1" '
+            f'<rect x="{f(lx + lw + 8)}" y="{y - 4.5}" width="32" height="1" '
             f'fill="{BORDER_2}"/></g>')
 
 
@@ -240,20 +234,17 @@ def kicker(x, y, num, label, delay):
 
 def build() -> str:
     parts = []
-    y = 0
 
     # ---------------------------------------------------------------- hero
-    eyebrow = EYEBROW.upper()
     parts.append(
         f'<g class="in" style="animation-delay:.05s">'
-        f'<rect x="{PAD}" y="66.5" width="36" height="1.5" fill="url(#grad)"/>'
-        f'<text x="{PAD + 50}" y="73" class="mono eyebrow">{esc(eyebrow)}</text>'
-        f'</g>')
+        f'<rect x="{PAD}" y="55.5" width="30" height="1.5" fill="url(#grad)"/>'
+        f'<text x="{PAD + 42}" y="61" class="mono eyebrow">'
+        f'{esc(EYEBROW.upper())}</text></g>')
 
-    head_size = 54
-    track = -0.035
+    head_size, track = 44, -0.035
     parts.append(
-        f'<text x="{PAD - 2}" y="142" class="head in" '
+        f'<text x="{PAD - 2}" y="112" class="head in" '
         f'style="animation-delay:.12s">{esc(HEADLINE)}</text>')
 
     words = []
@@ -261,24 +252,24 @@ def build() -> str:
         ww = SANS.width(word, head_size, 600, track)
         words.append(
             f'<g class="w w{i}">'
-            f'<text x="{PAD - 2}" y="204" class="head" fill="url(#grad)">'
+            f'<text x="{PAD - 2}" y="162" class="head" fill="url(#grad)">'
             f'{esc(word)}</text>'
-            f'<rect x="{PAD}" y="214" width="{f(ww - 4)}" height="2.5" rx="1.25" '
+            f'<rect x="{PAD}" y="170" width="{f(ww - 3)}" height="2" rx="1" '
             f'fill="url(#grad)" opacity=".7"/></g>')
     parts.append(f'<g class="in" style="animation-delay:.2s">{"".join(words)}</g>')
 
     parts.append(
-        f'<text x="{PAD}" y="270" class="serif in" '
+        f'<text x="{PAD}" y="214" class="serif in" '
         f'style="animation-delay:.28s">{esc(TAIL)}</text>')
 
     # robot eyes, scaled up from the favicon
-    s = 2.6
-    bx, by = W - PAD - 64 * s, 58
+    s = 1.9
+    bx, by = W - PAD - 64 * s, 46
     parts.append(
         f'<g class="in" style="animation-delay:.35s">'
         f'<g transform="translate({f(bx)} {by}) scale({s})">'
         f'<rect width="64" height="64" rx="16" fill="#0b0b0f" '
-        f'stroke="{BORDER_2}" stroke-width=".4"/>'
+        f'stroke="{BORDER_2}" stroke-width=".5"/>'
         f'<g class="eyes" filter="url(#glow)">'
         f'<circle cx="22" cy="27" r="7.5" fill="none" stroke="{LIME}" stroke-width="4.5"/>'
         f'<circle cx="42" cy="27" r="7.5" fill="none" stroke="{LIME}" stroke-width="4.5"/>'
@@ -287,12 +278,10 @@ def build() -> str:
         f'</g></g>')
 
     # ---------------------------------------------------------------- about
-    body = 22
-    lh = 34
-    y = 336
+    body, lh = 19, 29
+    y = 264
     for p_i, runs in enumerate(ABOUT):
-        lines = wrap(runs, body, INNER)
-        for line in lines:
+        for line in wrap(runs, body, INNER):
             spans = "".join(
                 (f'<tspan class="strong">{esc(t)}</tspan>' if strong else esc(t))
                 for t, strong in line)
@@ -300,66 +289,72 @@ def build() -> str:
                 f'<text x="{PAD}" y="{y}" class="body in" '
                 f'style="animation-delay:{.4 + p_i * .08:.2f}s">{spans}</text>')
             y += lh
-        y += 12
-    y += 18
+        y += 8
+    y -= lh + 8  # back to the last baseline
 
     # ---------------------------------------------------------------- toolbox
-    parts.append(f'<rect x="{PAD}" y="{y}" width="{INNER}" height="1" '
-                 f'fill="{BORDER}"/>')
-    y += 52
+    y += 50
     parts.append(kicker(PAD, y, "01", "Toolbox", .5))
-    y += 30
+    y += 18
 
-    chip_size, chip_h, chip_pad, gap = 18, 38, 14, 8
-    label_w = 0
-    for group, chips in TOOLBOX:
-        top = y
-        parts.append(
-            f'<text x="{PAD}" y="{f(top + 27)}" class="group in" '
-            f'style="animation-delay:.55s">{esc(group)}</text>')
-        y = top + 40
-        x = PAD
-        row = []
-        for chip in chips:
-            cw = SANS.width(chip, chip_size, 400, -0.005) + 2 * chip_pad
-            if x + cw > PAD + INNER + 0.5:
-                x = PAD
-                y += chip_h + gap
-            row.append(
-                f'<rect x="{f(x)}" y="{y}" width="{f(cw)}" height="{chip_h}" '
-                f'rx="10" class="chip"/>'
-                f'<text x="{f(x + cw / 2)}" y="{f(y + chip_h / 2 + 6.3)}" '
-                f'class="chiptext" text-anchor="middle">{esc(chip)}</text>')
+    chip_size, chip_h, chip_pad, gap = 15, 30, 11, 6
+    widths = [SANS.width(c, chip_size, 400, -0.005) + 2 * chip_pad
+              for c in TOOLBOX]
+
+    def row_count(max_w):
+        rows, x = 1, 0.0
+        for cw in widths:
+            if x and x + cw > max_w + 0.5:
+                rows, x = rows + 1, 0.0
             x += cw + gap
-        parts.append(f'<g class="in" style="animation-delay:.6s">{"".join(row)}</g>')
-        y += chip_h + 22
-    y += 14
+        return rows
+
+    # Narrowest width that keeps the same number of rows, so the rows come
+    # out even instead of leaving one pill alone on the last line
+    target = row_count(INNER)
+    lo, hi = max(widths), float(INNER)
+    while hi - lo > 1:
+        mid = (lo + hi) / 2
+        lo, hi = (lo, mid) if row_count(mid) <= target else (mid, hi)
+    max_w = hi
+
+    x, row = PAD, []
+    for chip, cw in zip(TOOLBOX, widths):
+        if x > PAD and x + cw > PAD + max_w + 0.5:
+            x = PAD
+            y += chip_h + gap
+        row.append(
+            f'<rect x="{f(x)}" y="{f(y)}" width="{f(cw)}" height="{chip_h}" '
+            f'rx="8" class="chip"/>'
+            f'<text x="{f(x + cw / 2)}" y="{f(y + chip_h / 2 + 5.2)}" '
+            f'class="chiptext" text-anchor="middle">{esc(chip)}</text>')
+        x += cw + gap
+    parts.append(f'<g class="in" style="animation-delay:.55s">{"".join(row)}</g>')
+    y += chip_h
 
     # ---------------------------------------------------------------- stats
-    parts.append(f'<rect x="{PAD}" y="{y}" width="{INNER}" height="1" '
-                 f'fill="{BORDER}"/>')
-    y += 52
+    y += 44
     parts.append(kicker(PAD, y, "02", "GitHub stats", .65))
-    y += 26
+    y += 18
 
-    pw = (INNER - 16) / 2
-    ph = 300
-    pin = 24  # panel padding
-    left_x, right_x = PAD, PAD + pw + 16
+    pw = (INNER - 14) / 2
+    ph = 224
+    pin = 18  # panel padding
+    left_x, right_x = PAD, PAD + pw + 14
     for px in (left_x, right_x):
-        parts.append(f'<rect x="{f(px)}" y="{y}" width="{f(pw)}" height="{ph}" '
-                     f'rx="18" class="panel"/>')
+        parts.append(f'<rect x="{f(px)}" y="{f(y)}" width="{f(pw)}" height="{ph}" '
+                     f'rx="14" class="panel"/>')
 
     # left panel: numbers
     rows = []
-    ry = y + pin + 8
-    row_h = (ph - 2 * pin - 8) / len(STATS)
+    ry = y + pin
+    row_h = (ph - 2 * pin) / len(STATS)
     for i, (label, key) in enumerate(STATS):
         cy = ry + row_h * i + row_h / 2
         rows.append(
-            f'<text x="{f(left_x + pin)}" y="{f(cy + 5.5)}" class="mono statlabel">'
+            f'<text x="{f(left_x + pin + 2)}" y="{f(cy + 4.6)}" class="mono statlabel">'
             f'{esc(label.upper())}</text>'
-            f'<text x="{f(left_x + pw - pin)}" y="{f(cy + 9)}" class="num" '
+            f'<text x="{f(left_x + pw - pin - 2)}" y="{f(cy + 7.7)}" class="num" '
             f'text-anchor="end" fill="url(#grad)">{{{{ {key} }}}}</text>')
         if i < len(STATS) - 1:
             rows.append(f'<rect x="{f(left_x + pin)}" y="{f(ry + row_h * (i + 1))}" '
@@ -367,28 +362,29 @@ def build() -> str:
     parts.append(f'<g class="in" style="animation-delay:.7s">{"".join(rows)}</g>')
 
     # right panel: languages (filled in by generate_images.py)
-    lx = right_x + pin
-    lw = pw - 2 * pin
+    lx = right_x + pin + 2
+    lw = pw - 2 * pin - 4
+    legend_top = 52
     parts.append(
         f'<g class="in" style="animation-delay:.75s">'
-        f'<text x="{f(lx)}" y="{y + pin + 14}" class="mono statlabel">LANGUAGES</text>'
-        f'<text x="{f(lx + lw)}" y="{y + pin + 14}" class="mono note" '
+        f'<text x="{f(lx)}" y="{f(y + pin + 10)}" class="mono statlabel">LANGUAGES</text>'
+        f'<text x="{f(lx + lw)}" y="{f(y + pin + 10)}" class="mono note" '
         f'text-anchor="end">BY FILE SIZE</text>'
-        f'<g transform="translate({f(lx)} {y + pin + 34})" data-w="{f(lw)}" '
-        f'data-h="12">{{{{ lang_bar }}}}</g>'
-        f'<g transform="translate({f(lx)} {y + pin + 70})" data-w="{f(lw)}" '
-        f'data-rowh="{f((ph - pin - 70 - 10) / 7)}">{{{{ lang_legend }}}}</g>'
+        f'<g transform="translate({f(lx)} {f(y + pin + 24)})" data-w="{f(lw)}" '
+        f'data-h="10">{{{{ lang_bar }}}}</g>'
+        f'<g transform="translate({f(lx)} {f(y + legend_top)})" data-w="{f(lw)}" '
+        f'data-rowh="{f((ph - legend_top - pin + 4) / 7)}">{{{{ lang_legend }}}}</g>'
         f'</g>')
     y += ph
 
     # ---------------------------------------------------------------- footer
-    y += 46
+    y += 32
     parts.append(
         f'<g class="in" style="animation-delay:.8s">'
-        f'<text x="{PAD}" y="{y}" class="mono foot">UPDATED {{{{ updated }}}}</text>'
-        f'<text x="{W - PAD}" y="{y}" class="mono foot link" text-anchor="end">'
+        f'<text x="{PAD}" y="{f(y)}" class="mono foot">UPDATED {{{{ updated }}}}</text>'
+        f'<text x="{W - PAD}" y="{f(y)}" class="mono foot link" text-anchor="end">'
         f'{esc(SITE)} ↗</text></g>')
-    height = int(round(y + 38))
+    height = int(round(y + 26))
 
     return wrap_svg("".join(parts), height)
 
@@ -413,22 +409,21 @@ def wrap_svg(content: str, h: int) -> str:
 {fonts}
 text{{font-family:{sans};fill:{TEXT};white-space:pre}}
 .mono{{font-family:{mono}}}
-.eyebrow{{font-size:16px;letter-spacing:.16em;fill:{MUTED}}}
-.kick{{font-size:16px;letter-spacing:.14em}}
-.head{{font-size:54px;font-weight:600;letter-spacing:-.035em}}
-.serif{{font-family:{serif};font-style:italic;font-size:60px;letter-spacing:-.01em;fill:{TEXT}}}
-.body{{font-size:22px;letter-spacing:-.005em;fill:{MUTED}}}
+.eyebrow{{font-size:13px;letter-spacing:.16em;fill:{MUTED}}}
+.kick{{font-size:13px;letter-spacing:.14em}}
+.head{{font-size:44px;font-weight:600;letter-spacing:-.035em}}
+.serif{{font-family:{serif};font-style:italic;font-size:50px;letter-spacing:-.01em;fill:{TEXT}}}
+.body{{font-size:19px;letter-spacing:-.005em;fill:{MUTED}}}
 .strong{{fill:{TEXT};font-weight:500}}
-.group{{font-size:20px;font-weight:600;letter-spacing:-.02em}}
 .chip{{fill:rgba(255,255,255,.035);stroke:{BORDER};stroke-width:1}}
-.chiptext{{font-size:18px;letter-spacing:-.005em}}
+.chiptext{{font-size:15px;letter-spacing:-.005em}}
 .panel{{fill:rgba(255,255,255,.022);stroke:{BORDER};stroke-width:1}}
-.statlabel{{font-size:16px;letter-spacing:.08em;fill:{MUTED}}}
-.note{{font-size:14px;letter-spacing:.08em;fill:{DIM}}}
-.num{{font-size:27px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}}
-.lang{{font-size:18px}}
-.pct{{font-size:16px;fill:{MUTED};font-variant-numeric:tabular-nums}}
-.foot{{font-size:15px;letter-spacing:.08em;fill:{DIM}}}
+.statlabel{{font-size:13px;letter-spacing:.08em;fill:{MUTED}}}
+.note{{font-size:11.5px;letter-spacing:.08em;fill:{DIM}}}
+.num{{font-size:22px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}}
+.lang{{font-size:15px}}
+.pct{{font-size:13px;fill:{MUTED};font-variant-numeric:tabular-nums}}
+.foot{{font-size:12px;letter-spacing:.08em;fill:{DIM}}}
 .link{{fill:{MUTED}}}
 .w{{opacity:0}}
 .w0{{opacity:1}}
@@ -441,13 +436,13 @@ text{{font-family:{sans};fill:{TEXT};white-space:pre}}
 .orb{{animation:orb 22s ease-in-out infinite alternate}}
 .seg{{animation:grow 1.4s cubic-bezier(.22,1,.36,1) both}}
 }}
-@keyframes in{{from{{opacity:0;transform:translateY(14px)}}to{{opacity:1;transform:none}}}}
+@keyframes in{{from{{opacity:0;transform:translateY(10px)}}to{{opacity:1;transform:none}}}}
 @keyframes swap{{
-0%{{opacity:0;transform:translateY(30px)}}
+0%{{opacity:0;transform:translateY(24px)}}
 {pct_in:.2f}%{{opacity:1;transform:none}}
 {pct_hold:.2f}%{{opacity:1;transform:none}}
-{pct_hold + pct_in:.2f}%{{opacity:0;transform:translateY(-30px)}}
-100%{{opacity:0;transform:translateY(-30px)}}}}
+{pct_hold + pct_in:.2f}%{{opacity:0;transform:translateY(-24px)}}
+100%{{opacity:0;transform:translateY(-24px)}}}}
 @keyframes blink{{0%,93%,100%{{transform:scaleY(1)}}96%{{transform:scaleY(.12)}}}}
 @keyframes orb{{from{{transform:translate(0,0)}}to{{transform:translate(-60px,40px)}}}}
 @keyframes grow{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}
@@ -460,7 +455,7 @@ text{{font-family:{sans};fill:{TEXT};white-space:pre}}
 <radialGradient id="orbL"><stop offset="0" stop-color="{LIME}" stop-opacity=".10"/><stop offset="1" stop-color="{LIME}" stop-opacity="0"/></radialGradient>
 <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.1" fill="#fff"/></pattern>
 <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<mask id="dotmask"><rect width="{W}" height="330" fill="url(#fade)"/></mask>
+<mask id="dotmask"><rect width="{W}" height="270" fill="url(#fade)"/></mask>
 <clipPath id="card"><rect width="{W}" height="{h}" rx="22"/></clipPath>
 <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 """
@@ -476,7 +471,7 @@ text{{font-family:{sans};fill:{TEXT};white-space:pre}}
         f'<rect width="{W}" height="{h}" fill="{BG}"/>'
         f'<g class="orb"><circle cx="{W - 120}" cy="-10" r="380" fill="url(#orbO)"/>'
         f'<circle cx="{W - 20}" cy="170" r="300" fill="url(#orbL)"/></g>'
-        f'<rect width="{W}" height="330" fill="url(#dots)" opacity=".07" '
+        f'<rect width="{W}" height="270" fill="url(#dots)" opacity=".07" '
         f'mask="url(#dotmask)"/>'
         f'{content}'
         f'</g>\n'
