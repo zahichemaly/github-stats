@@ -262,7 +262,8 @@ def build() -> str:
         f'<text x="{PAD}" y="214" class="serif in" '
         f'style="animation-delay:.28s">{esc(TAIL)}</text>')
 
-    # robot eyes, scaled up from the favicon
+    # terminal prompt, scaled up from the favicon. The cursor is a rect, not
+    # a straight path: a filter on a zero-height path renders nothing.
     s = 1.9
     bx, by = W - PAD - 64 * s, 46
     parts.append(
@@ -270,11 +271,10 @@ def build() -> str:
         f'<g transform="translate({f(bx)} {by}) scale({s})">'
         f'<rect width="64" height="64" rx="16" fill="#0b0b0f" '
         f'stroke="{BORDER_2}" stroke-width=".5"/>'
-        f'<g class="eyes" filter="url(#glow)">'
-        f'<circle cx="22" cy="27" r="7.5" fill="none" stroke="{LIME}" stroke-width="4.5"/>'
-        f'<circle cx="42" cy="27" r="7.5" fill="none" stroke="{LIME}" stroke-width="4.5"/>'
-        f'</g>'
-        f'<path d="M12 46h40" stroke="{ORANGE}" stroke-width="6" stroke-linecap="round"/>'
+        f'<path d="M15 20l13 12-13 12" fill="none" stroke="{ORANGE}" '
+        f'stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
+        f'<rect class="caret" x="31" y="41" width="21" height="6" rx="3" '
+        f'fill="{LIME}" filter="url(#glow)"/>'
         f'</g></g>')
 
     # ---------------------------------------------------------------- about
@@ -432,7 +432,7 @@ text{{font-family:{sans};fill:{TEXT};white-space:pre}}
 .in{{animation:in .9s cubic-bezier(.22,1,.36,1) both}}
 .w{{animation:swap {cycle}s cubic-bezier(.22,1,.36,1) infinite both}}
 {word_rules}
-.eyes{{transform-box:fill-box;transform-origin:center;animation:blink 6s infinite}}
+.caret{{animation:caret 1.2s step-end infinite}}
 .orb{{animation:orb 22s ease-in-out infinite alternate}}
 .seg{{animation:grow 1.4s cubic-bezier(.22,1,.36,1) both}}
 }}
@@ -443,7 +443,7 @@ text{{font-family:{sans};fill:{TEXT};white-space:pre}}
 {pct_hold:.2f}%{{opacity:1;transform:none}}
 {pct_hold + pct_in:.2f}%{{opacity:0;transform:translateY(-24px)}}
 100%{{opacity:0;transform:translateY(-24px)}}}}
-@keyframes blink{{0%,93%,100%{{transform:scaleY(1)}}96%{{transform:scaleY(.12)}}}}
+@keyframes caret{{50%{{opacity:0}}}}
 @keyframes orb{{from{{transform:translate(0,0)}}to{{transform:translate(-60px,40px)}}}}
 @keyframes grow{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}
 """
