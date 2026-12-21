@@ -8,13 +8,13 @@ Generates the card on my [GitHub profile](https://github.com/zahichemaly): a sho
 
 - `.github/workflows/main.yml` runs daily, on every push to `master` and on demand (**Actions → Generate Stats Images → Run workflow**).
 - `generate_images.py` reads the stats through the GitHub API and fills `templates/profile.svg` into `generated/profile.svg`. Only repositories I own are counted.
-- `tools/build_template.py` builds `templates/profile.svg`: copy, layout and embedded fonts (Geist, Geist Mono and Instrument Serif, SIL Open Font License). CI never runs it.
+- `tools/build_template.py` builds `templates/profile.svg`: copy, layout and embedded fonts (Geist and Geist Mono, SIL Open Font License). CI never runs it.
 - `generated/overview.svg` and `generated/languages.svg` are the original jstrieb cards, still generated for old links.
 
 ## Changing the card
 
 1. Edit the copy at the top of `tools/build_template.py`.
-2. Run it:
+2. Run it (Python 3.10 or newer):
    ```sh
    python -m pip install fonttools brotli uharfbuzz
    python tools/build_template.py
